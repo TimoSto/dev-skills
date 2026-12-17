@@ -1,0 +1,12 @@
+{
+  "name": "dev-skills",
+  "description": "Skills to increase your development and testing productivity with Claude Code.",
+  "owner": { "name": "TimoSto" },
+  "plugins": [
+    {
+      "name": "app-dossier",
+      "source": { "source": "npm", "package": "app-dossier" },
+      "description": "App dossiers: what tests and agents need to know about an app, as plain files, with a validator."
+    }
+  ]
+}

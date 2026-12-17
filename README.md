@@ -6,7 +6,16 @@ Skills to increase your development and testing productivity with Claude Code.
 | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | [`app-dossier`](plugins/app-dossier) | App dossiers: what tests and agents need to know about an app, as plain files, with a validator. |
 
-Nothing is published yet.
+## Installing
+
+In Claude Code:
+
+```
+/plugin marketplace add TimoSto/dev-skills
+/plugin install app-dossier@dev-skills
+```
+
+The plugins are installed from npm, so `npm` must be on your `PATH`.
 
 ## Development
 
