@@ -77,3 +77,6 @@ Once per package, by the maintainer, with npm 11.15 or later.
    ```bash
    npm trust github app-dossier --repo TimoSto/dev-skills --file publish.yml --allow-stage-publish
    ```
+
+4. **Add it to `.claude-plugin/marketplace.json`** only when its first version is live on npm. Before that,
+   Claude Code installs npm's empty placeholder (`0.0.0-stage`) and reports success.
