@@ -1,0 +1,131 @@
+name: Publish
+
+# Manual: Actions → Publish → Run workflow → pick the branch (docs/releases.md). All of CI runs
+# first; nothing is staged if it fails.
+# - main: a stable version from the commit titles since the last tag, plus git tag and draft GitHub
+#   release.
+# - other branches: a preview `<next>-<branch>.<run>` if the plugin changed (npm dist-tag
+#   `preview-<branch>`), no tag, no GitHub release.
+# CI only *stages* the package (`npm stage publish`, trusted publishing, no token). It goes live when
+# the maintainer approves it on npmjs.com with 2FA. After that, run "Finalize releases" to publish the
+# draft GitHub release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+
+  determine-version:
+    name: Determine versions
+    needs: ci
+    # CI has a job that is skipped here, which would skip the jobs after it by default. A failure
+    # still stops them.
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.versions.outputs.app-dossier_version }}
+      npm_tag: ${{ steps.versions.outputs.app-dossier_npm_tag }}
+      release: ${{ steps.versions.outputs.app-dossier_release }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # all commits and tags
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - id: versions
+        run: pnpm release:determine-version --out release-notes
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-notes
+          path: release-notes
+          if-no-files-found: ignore
+
+  publish:
+    name: Publish app-dossier
+    needs: determine-version
+    if: ${{ !failure() && !cancelled() && needs.determine-version.outputs.version != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # tags and GitHub releases
+      id-token: write # npm trusted publishing (staging) + provenance
+    env:
+      DIR: plugins/app-dossier
+      VERSION: ${{ needs.determine-version.outputs.version }}
+      NPM_TAG: ${{ needs.determine-version.outputs.npm_tag }}
+      RELEASE: ${{ needs.determine-version.outputs.release }}
+      TAG: app-dossier@${{ needs.determine-version.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    # Every step skips work that is already done, so "Re-run failed jobs" finishes a half-done
+    # release.
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - name: Install npm with staged publishing
+        run: npm install -g npm@11.15.0
+      # The version is built into the output (the command reports it), so it is set before packing,
+      # which builds.
+      - name: Set version, pack and try the package
+        run: |
+          pnpm release:set-version "$DIR" "$VERSION"
+          (cd "$DIR" && pnpm pack --out "$RUNNER_TEMP/package.tgz")
+          pnpm pack-smoke "$RUNNER_TEMP/package.tgz"
+      - name: Stage on npm
+        run: |
+          if npm view "$TAG" version >/dev/null 2>&1; then
+            echo "$TAG is already on npm."
+          elif [[ "$RELEASE" == 'true' ]] && git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            echo "Tag $TAG exists, so $TAG is already staged."
+          else
+            npm stage publish "$RUNNER_TEMP/package.tgz" --provenance --access public --tag "$NPM_TAG"
+          fi
+          {
+            echo "### \`$TAG\` is staged"
+            echo
+            echo "Approve it with 2FA on [npmjs.com](https://www.npmjs.com/package/app-dossier) → Staged Packages, or with \`npm stage list app-dossier\` and \`npm stage approve <stage-id>\`."
+            if [[ "$RELEASE" == 'true' ]]; then
+              echo "Then run the **Finalize releases** workflow to publish the draft GitHub release."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Push tag
+        if: env.RELEASE == 'true'
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            echo "Tag $TAG exists."
+          else
+            git tag "$TAG" "$GITHUB_SHA"
+            git push origin "refs/tags/$TAG"
+          fi
+      - if: env.RELEASE == 'true'
+        uses: actions/download-artifact@v8
+        with:
+          name: release-notes
+          path: release-notes
+      - name: Create draft GitHub release
+        if: env.RELEASE == 'true'
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG exists."
+          else
+            gh release create "$TAG" --verify-tag --draft --latest=false \
+              --title "app-dossier $VERSION" \
+              --notes-file release-notes/app-dossier.md
+          fi

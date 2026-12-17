@@ -1,15 +1,30 @@
 name: CI
 
 on:
+  # Every push to any branch. The check runs also show up on the branch's PR.
+  # Tag pushes (releases) don't need a run.
   push:
-    branches: [main]
+    branches: ['**']
+  # A fork's pushes don't run here, so its PRs need this trigger. The jobs skip it for branches of
+  # this repository, which would otherwise run twice.
   pull_request:
+  # The Publish workflow runs all of CI before it stages anything.
+  workflow_call:
 
 permissions:
   contents: read
 
+concurrency:
+  # By workflow too: called from Publish, `github.workflow` is the caller's, so a publish and a push
+  # run of the same branch don't cancel each other.
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
+    # GitHub adds the operating system to the name.
+    name: Lint, test and pack
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     strategy:
       fail-fast: false
       matrix:
@@ -30,9 +45,25 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm build
-      # As the Bash tool of Claude Code calls it: by name, from the plugin's bin folder.
-      - name: Run the built command
-        run: |
-          export PATH="$PWD/plugins/app-dossier/bin:$PATH"
-          app-dossier validate plugins/app-dossier/test/fixtures/library
+      # Builds the package, installs it and runs its command from npm and from the plugin's bin/.
+      - run: pnpm pack-smoke
+
+  # Shows what the manual Publish workflow would release from this branch (docs/releases.md). What
+  # main would release once the branch's PR is merged is the `Determine versions` job of the PR title
+  # workflow.
+  determine-version:
+    name: Determine versions
+    # Publishing only happens from branches of this repository.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # all commits and tags
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm release:determine-version

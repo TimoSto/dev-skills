@@ -1,0 +1,13 @@
+{
+  "mainBranch": "main",
+  "packages": [
+    {
+      "scope": "app-dossier",
+      "name": "app-dossier",
+      "dir": "plugins/app-dossier"
+    }
+  ],
+  "sharedDirs": [],
+  "otherScopes": ["release", "deps"],
+  "unshippedScopes": ["release"]
+}
