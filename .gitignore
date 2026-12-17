@@ -1,1 +1,5 @@
 /.idea/
+node_modules/
+dist/
+THIRD_PARTY_NOTICES.md
+*.tgz

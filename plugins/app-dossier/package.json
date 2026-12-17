@@ -1,0 +1,35 @@
+{
+  "name": "app-dossier",
+  "version": "0.1.0",
+  "description": "App dossiers: what tests and agents need to know about an app, as plain files, with a validator.",
+  "license": "MIT",
+  "author": "TimoSto",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TimoSto/dev-skills.git",
+    "directory": "plugins/app-dossier"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "bin": {
+    "app-dossier": "bin/app-dossier"
+  },
+  "files": [
+    ".claude-plugin",
+    "bin",
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "prepack": "pnpm build",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "tsdown": "0.23.7",
+    "valibot": "1.5.0",
+    "yaml": "2.9.1"
+  }
+}

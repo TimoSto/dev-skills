@@ -1,2 +1,26 @@
 # dev-skills
-Skills to increase you Development and Testing productivity with Claude Code
+
+Skills to increase your development and testing productivity with Claude Code.
+
+| Plugin                               | What it does                                                                                     |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| [`app-dossier`](plugins/app-dossier) | App dossiers: what tests and agents need to know about an app, as plain files, with a validator. |
+
+Nothing is published yet.
+
+## Development
+
+A pnpm monorepo, Node >= 22.12. Dependencies are pinned to exact versions.
+
+```bash
+pnpm install
+pnpm test
+pnpm lint && pnpm format:check && pnpm typecheck
+pnpm build
+```
+
+Try a plugin without installing it (build it first):
+
+```bash
+claude --plugin-dir plugins/app-dossier
+```
