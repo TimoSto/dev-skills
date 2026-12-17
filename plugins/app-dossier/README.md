@@ -42,4 +42,5 @@ claude.ai and Cowork don't install plugins that bring a command.
 ## Development
 
 Everything is bundled into `dist/cli.mjs`, because a plugin is installed without its npm dependencies.
-`package.json` and `.claude-plugin/plugin.json` have the same version; a test checks it.
+The version in `package.json` and `.claude-plugin/plugin.json` is set when it is
+[published](https://github.com/TimoSto/dev-skills/blob/main/docs/releases.md).

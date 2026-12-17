@@ -17,7 +17,10 @@ pnpm install
 pnpm test
 pnpm lint && pnpm format:check && pnpm typecheck
 pnpm build
+pnpm pack-smoke   # packs app-dossier and runs it as npm package and as plugin
 ```
+
+PR titles decide the versions, and publishing is manual: [Releases](docs/releases.md).
 
 Try a plugin without installing it (build it first):
 
