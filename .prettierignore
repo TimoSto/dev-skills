@@ -1,2 +1,5 @@
 pnpm-lock.yaml
 dist
+# Written for agents: Prettier would pad the tables.
+plugins/*/skills
+plugins/*/references

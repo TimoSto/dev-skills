@@ -5,18 +5,30 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { EXIT, run } from './cli.js';
 
-const library = fileURLToPath(new URL('../test/fixtures/library', import.meta.url));
+const library = fileURLToPath(new URL('../skills/dossier-author/assets/dossier', import.meta.url));
 
 async function cli(...args: string[]) {
   const out: string[] = [];
   const err: string[] = [];
   const code = await run(args, {
     version: '1.2.3',
+    format: () => Promise.resolve('# The format\n'),
     out: (text) => out.push(text),
     err: (text) => err.push(text),
   });
   return { code, out: out.join('\n'), err: err.join('\n') };
 }
+
+describe('format', () => {
+  it('prints the description of the format', async () => {
+    expect(await cli('format')).toEqual({ code: EXIT.ok, out: '# The format', err: '' });
+  });
+
+  it('takes no path and has no JSON output', async () => {
+    expect((await cli('format', 'x')).code).toBe(EXIT.usage);
+    expect((await cli('format', '--json')).code).toBe(EXIT.usage);
+  });
+});
 
 describe('validate', () => {
   let root: string;

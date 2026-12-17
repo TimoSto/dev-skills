@@ -1,7 +1,7 @@
 {
   "name": "app-dossier",
   "version": "0.0.0-dev",
-  "description": "App dossiers: what tests and agents need to know about an app, as plain files, with a validator.",
+  "description": "App dossiers: what tests and agents need to know about an app, as plain files. With a skill that writes them and a validator.",
   "license": "MIT",
   "author": "TimoSto",
   "repository": {
@@ -20,6 +20,9 @@
     ".claude-plugin",
     "bin",
     "dist",
+    "references",
+    "scripts",
+    "skills",
     "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
