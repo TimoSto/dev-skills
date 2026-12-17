@@ -2,9 +2,9 @@
 
 Skills to increase your development and testing productivity with Claude Code.
 
-| Plugin                               | What it does                                                                                     |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| [`app-dossier`](plugins/app-dossier) | App dossiers: what tests and agents need to know about an app, as plain files, with a validator. |
+| Plugin                               | What it does                                                                                                                  |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| [`app-dossier`](plugins/app-dossier) | App dossiers: what tests and agents need to know about an app, as plain files. With a skill that writes them and a validator. |
 
 ## Installing
 

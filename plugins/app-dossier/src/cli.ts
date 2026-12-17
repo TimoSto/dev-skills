@@ -5,9 +5,12 @@ import { readDossierFolder } from './folder.js';
 
 export const EXIT = { ok: 0, invalid: 1, usage: 3, internal: 4 } as const;
 
-const HELP = `Usage: app-dossier validate <path> [--json]
+const USAGE = 'Usage: app-dossier validate <path> [--json] | app-dossier format';
+
+const HELP = `${USAGE}
 
   validate <path>   Check a dossier folder
+  format            Print the description of the format, as markdown
   --json            Print the result, or the error, as JSON
   --version         Print the version
   --help            Print this help
@@ -20,6 +23,8 @@ class UsageError extends Error {
 
 export interface CliIo {
   version: string;
+  /** The description of the format. */
+  format(): Promise<string>;
   out(text: string): void;
   err(text: string): void;
 }
@@ -39,8 +44,12 @@ export async function run(args: string[], io: CliIo): Promise<number> {
       return EXIT.ok;
     }
     const [command, path, ...more] = positionals;
+    if (command === 'format' && path === undefined && !json) {
+      io.out((await io.format()).trimEnd());
+      return EXIT.ok;
+    }
     if (command !== 'validate' || path === undefined || more.length > 0) {
-      throw new UsageError('Usage: app-dossier validate <path> [--json]');
+      throw new UsageError(USAGE);
     }
     return await validate(path, json, io);
   } catch (error) {

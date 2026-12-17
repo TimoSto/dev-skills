@@ -6,7 +6,7 @@
     {
       "name": "app-dossier",
       "source": { "source": "npm", "package": "app-dossier" },
-      "description": "App dossiers: what tests and agents need to know about an app, as plain files, with a validator."
+      "description": "App dossiers: what tests and agents need to know about an app, as plain files. With a skill that writes them and a validator."
     }
   ]
 }
