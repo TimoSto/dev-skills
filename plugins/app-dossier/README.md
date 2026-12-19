@@ -51,6 +51,54 @@ dossier after the page changed, and divide a platform into its apps.
 - Once it is used, a desktop notification appears each time Claude waits for you, until the session ends. Set
   `APP_DOSSIER_NOTIFY=off` to turn that off.
 
+## Write tests from a dossier
+
+A dossier is plain markdown, so Claude Code or Playwright's test agents can read it without a skill. Both
+need a [Playwright Test](https://playwright.dev/docs/intro) project that runs (`npx playwright test --list`),
+with the app's address as `baseURL`. Validate the folder first.
+
+**What no tool enforces here:** `destructive`, `read-only` and the environment's kind are only text to these
+agents. Run them against a test system with test data. Never give them a password: let the project sign in
+with a [`storageState`](https://playwright.dev/docs/auth) you create yourself.
+
+### Claude Code
+
+It needs a browser tool, such as [Playwright MCP](https://github.com/microsoft/playwright-mcp). In the test
+project, with your paths in place of the `<…>`:
+
+```
+Write Playwright tests for the workflows of the app dossier in <folder>/apps/<app>, with the shared notes it
+uses, and run them. <base URL> is a test system. Never trigger an action the dossier lists as destructive
+without asking me. Take the expected results from the dossier, not from what the page does or from its source.
+Where they differ, keep the test failing and report it as a defect.
+```
+
+To keep the suite green while a defect is open, ask for `test.fail` on it, with the reason.
+
+### Playwright's test agents
+
+Set up [the agents](https://playwright.dev/docs/test-agents) in the test project, and again after updating
+Playwright:
+
+```bash
+npx playwright init-agents --loop=claude
+```
+
+Then, in Claude Code:
+
+```
+Use the playwright-test-planner agent to make a test plan from the workflows of the app dossier in
+<folder>/apps/<app>, with the shared notes it uses. Each workflow step's outcome and each rule of a page file
+must be in the plan. <base URL> is a test system. Never trigger an action the dossier lists as destructive.
+Then use the playwright-test-generator agent to write the tests.
+```
+
+Read the plan in `specs/` before you rely on the tests: what is missing there is not tested.
+
+**Be careful with the healer** (`playwright-test-healer`). Its goal is a passing run: it changes expected
+values and skips tests with `test.fixme`. Where a test fails because the app differs from the dossier, that
+hides the defect. Use it only for broken locators and timing, and check what it changed.
+
 ## Validate a folder
 
 ```bash
