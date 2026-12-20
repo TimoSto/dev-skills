@@ -99,6 +99,20 @@ Read the plan in `specs/` before you rely on the tests: what is missing there is
 values and skips tests with `test.fixme`. Where a test fails because the app differs from the dossier, that
 hides the defect. Use it only for broken locators and timing, and check what it changed.
 
+#### Why `dossier-author` doesn't use them
+
+The agents can turn a finished dossier into tests, but they don't fit the work of writing one. A dossier says what
+the app **should** do, and the agents start from what it does today:
+
+- **The planner explores on its own** and works from the accessibility tree, taking screenshots only if it must.
+  `dossier-author` starts from a screenshot and asks you. The tree can hold the very defect a later test should find,
+  and what nobody must miss is in your head, not on the page.
+- **The healer works towards a passing run** and is told not to ask questions. With a dossier, a difference
+  between the app and the expectation is a defect to report.
+- **They need a test project** and an MCP server of their own. You can write a dossier before any test exists.
+
+This describes the agents of Playwright 1.66. They are generated from the installed version, so a newer one may differ.
+
 ## Validate a folder
 
 ```bash
