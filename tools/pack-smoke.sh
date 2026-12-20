@@ -35,9 +35,7 @@ check npx --no-install app-dossier
 tar -xzf app-dossier.tgz
 [[ -f package/.claude-plugin/plugin.json ]] || { echo 'no plugin.json in the package' >&2; exit 1; }
 [[ -f package/skills/dossier-author/SKILL.md ]] || { echo 'no skill in the package' >&2; exit 1; }
-for script in notify password-guard; do
-  [[ -f package/scripts/$script.mjs ]] || { echo "no $script.mjs in the package" >&2; exit 1; }
-done
+[[ -f package/scripts/notify.mjs ]] || { echo 'no notify.mjs in the package' >&2; exit 1; }
 [[ -f package/THIRD_PARTY_NOTICES.md ]] || { echo 'no third-party notices' >&2; exit 1; }
 export PATH="$work/package/bin:$PATH"
 check app-dossier

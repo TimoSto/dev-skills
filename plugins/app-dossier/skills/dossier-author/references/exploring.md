@@ -5,11 +5,11 @@ crawl the app. The ground rules in `SKILL.md` say what counts as a change.
 
 ## Order
 
-1. **Screenshot** (`browser_take_screenshot`, full page). Write down what a sighted person sees:
+1. **Screenshot** (`screenshot --full-page`; the commands are in [using the browser](browser.md)). Write down what a sighted person sees:
    title, regions, headings, controls with their visible labels, messages. This list is where names and
    outcomes come from, so make it before the tree colours it. If the page scrolls inside a region or a
-   frame, the full-page shot shows only its first screen: take one shot per region (`target`).
-2. **Tree** (`browser_snapshot`). Use it to complete the list: parts the screenshot cuts off or hides,
+   frame, the full-page shot shows only its first screen: take one shot per region (`screenshot <ref>`).
+2. **Tree** (`snapshot`). Use it to complete the list: parts the screenshot cuts off or hides,
    closed menus, table columns, the kind of a control. Don't grade it. The structure is the exception:
    which headings there are, their levels, the regions and the table headers never come from the tree,
    because a wrong one there would become the expectation. Take them from the screenshot, a spec or
@@ -26,8 +26,8 @@ crawl the app. The ground rules in `SKILL.md` say what counts as a change.
 
 After each region or feature, tell the user in one line what you looked at and what comes next.
 
-Screenshots stay on your side: none goes into the dossier folder. If a tool saved one there, move it
-out.
+Screenshots and snapshots stay on your side: none goes into the dossier folder. If a tool saved one there,
+move it out.
 
 ## What to note per part
 
