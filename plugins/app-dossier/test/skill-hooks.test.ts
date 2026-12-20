@@ -13,22 +13,34 @@ const hook = (script: string, options: object) => ({
   ...options,
 });
 
-it('every skill notifies when it waits, and never types into a password field', async () => {
+it('every skill notifies when it waits', async () => {
   const notify = [{ hooks: [hook('notify.mjs', { async: true, timeout: 15 })] }];
-  const guard = hook('password-guard.mjs', { timeout: 10 });
   const skills = await readdir(join(root, 'skills'));
   expect(skills).toContain('dossier-author');
   for (const skill of skills) {
     const markdown = await readFile(join(root, 'skills', skill, 'SKILL.md'), 'utf8');
     const front = parse(markdown.split(/^---$/m)[1]!) as { name: string; hooks: unknown };
     expect(front.name).toBe(skill);
-    expect(front.hooks, skill).toEqual({
-      Stop: notify,
-      PermissionRequest: notify,
-      PreToolUse: [{ matcher: 'mcp__.*__browser_(type|fill_form)', hooks: [guard] }],
-    });
+    expect(front.hooks, skill).toEqual({ Stop: notify, PermissionRequest: notify });
   }
-  for (const script of ['notify.mjs', 'password-guard.mjs']) {
-    await access(join(root, 'scripts', script));
-  }
+  await access(join(root, 'scripts', 'notify.mjs'));
+});
+
+// Whatever is listed runs without a prompt, so a command that changes something must not be.
+it('pre-approves only browser commands that look', async () => {
+  const markdown = await readFile(join(root, 'skills', 'dossier-author', 'SKILL.md'), 'utf8');
+  const front = parse(markdown.split(/^---$/m)[1]!) as { 'allowed-tools': string };
+  const commands = [
+    ...front['allowed-tools'].matchAll(/Bash\(npx --no-install playwright cli ([a-z-]+):\*\)/g),
+  ].map(([, command]) => command);
+  expect(commands).toEqual([
+    'open',
+    'goto',
+    'snapshot',
+    'find',
+    'screenshot',
+    'tab-list',
+    'generate-locator',
+  ]);
+  expect(front['allowed-tools']).not.toContain('mcp__');
 });

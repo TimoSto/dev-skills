@@ -39,13 +39,19 @@ prose: review what you merge.
 /app-dossier:dossier-author
 ```
 
-It opens the page through a [Playwright MCP](https://github.com/microsoft/playwright-mcp) server, looks at it
+It opens the page with the [Playwright CLI](https://playwright.dev/docs/getting-started-cli), looks at it
 and asks you one question at a time: what the page is for, what people do there, what nobody must miss and what
 a test must never do. Then it writes the files and validates them. It can also add a UI language, extend a
 dossier after the page changed, and divide a platform into its apps.
 
-- It changes nothing on the page without your yes, and you sign in yourself. A hook stops it from typing into a
-  field that names a password.
+- It changes nothing on the page without your yes, and you sign in yourself. These are rules the skill follows,
+  no tool enforces them: use it on test systems, and don't give it passwords.
+- It needs `playwright` in your project or installed globally (`npm i -g playwright`), and its Chromium
+  (`npx playwright install chromium`). It can also attach to a `playwright run-server` on another machine, with
+  the same major and minor version.
+- Looking runs without a permission prompt. Clicking and typing ask in Claude Code's default permission mode; in
+  auto mode its automated check decides, usually without asking you. A command that is allowed is allowed with its
+  options: `--filename` can write a file anywhere.
 - It keeps the folder's path and the addresses on your machine, in `app-dossier/settings.md` in your state folder
   (`~/.local/state`, on Windows `%LOCALAPPDATA%`).
 - Once it is used, a desktop notification appears each time Claude waits for you, until the session ends. Set
