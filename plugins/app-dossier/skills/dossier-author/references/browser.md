@@ -7,6 +7,9 @@ form, with the session option **last**, so that the looking commands run without
 npx --no-install playwright cli <command> [arguments] -s=dossier
 ```
 
+Playwright's own output suggests `playwright-cli -s=<session> <command>`. Keep to the form above: the other one
+asks for permission every time.
+
 Below, only `<command> [arguments]` is shown.
 
 ## Before the first command
