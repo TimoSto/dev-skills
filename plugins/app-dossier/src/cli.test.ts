@@ -1,9 +1,9 @@
-import { cp, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { EXIT, run } from './cli.js';
+import { EXIT, GUIDES, run } from './cli.js';
 
 const library = fileURLToPath(new URL('../skills/dossier-author/assets/dossier', import.meta.url));
 
@@ -13,6 +13,7 @@ async function cli(...args: string[]) {
   const code = await run(args, {
     version: '1.2.3',
     format: () => Promise.resolve('# The format\n'),
+    guide: (topic) => readFile(new URL(`../references/${topic}.md`, import.meta.url), 'utf8'),
     out: (text) => out.push(text),
     err: (text) => err.push(text),
   });
@@ -27,6 +28,21 @@ describe('format', () => {
   it('takes no path and has no JSON output', async () => {
     expect((await cli('format', 'x')).code).toBe(EXIT.usage);
     expect((await cli('format', '--json')).code).toBe(EXIT.usage);
+  });
+});
+
+describe('guide', () => {
+  it.each(GUIDES)('prints %s without links, which would lead nowhere', async (topic) => {
+    const { code, out } = await cli('guide', topic);
+    expect(code).toBe(EXIT.ok);
+    expect(out).toMatch(/^# /);
+    expect(out).not.toContain('](');
+  });
+
+  it('takes one known topic and has no JSON output', async () => {
+    for (const args of [[], ['x'], ['browser', 'x'], ['browser', '--json']]) {
+      expect((await cli('guide', ...args)).code).toBe(EXIT.usage);
+    }
   });
 });
 

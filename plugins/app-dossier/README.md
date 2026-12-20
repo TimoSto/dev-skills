@@ -10,6 +10,9 @@ This package is an npm package and a Claude Code plugin in one:
 - the command `app-dossier` [checks](#validate-a-folder) one and prints the
   [format](references/dossier-format.md) (`app-dossier format`).
 
+`app-dossier guide browser` and `app-dossier guide signing-in` print what other skills share with
+`dossier-author`: how to use the Playwright CLI and how the user signs in.
+
 [`skills/dossier-author/assets/dossier`](skills/dossier-author/assets/dossier) is a small example.
 
 ## The dossier folder

@@ -9,8 +9,8 @@ every step of a sign-in (password, second factor, CAPTCHA, an expired session).
    that machine, warn them that it may speak what they type, and that a tool that records it keeps it.
 3. Wait for their answer. Until then, run no browser command: several of them save a snapshot by themselves.
 4. Check that they are signed in, without a snapshot at first: it includes what is in text fields, password
-   fields too. Look at the URL and title (`tab-list`, see [using the browser](browser.md)) and ask the user to confirm that
-   the sign-in form is gone. Only then take a `snapshot`.
+   fields too. Look at the URL and title (`tab-list`) and ask the user to confirm that the sign-in form is
+   gone. Only then take a `snapshot`.
 
 If the user can't reach the browser (a headless one, or one on another machine), agree on another browser, or
-describe only what can be seen without signing in and put the rest into `questions.md`.
+go on only with what can be seen without signing in, and say what you left out.

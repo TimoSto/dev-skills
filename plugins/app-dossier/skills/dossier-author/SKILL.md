@@ -90,12 +90,13 @@ ends.
 
 1. Ask whether this address is a **test or a production** system, unless the user already said so.
    An `app.md` can't tell you: it doesn't hold addresses.
-2. Read [using the browser](references/browser.md): it has every browser command. A browser on this
+2. Read [using the browser](references/browser.md): it leads to every browser command. A browser on this
    machine is fine. One on another machine may be in use by someone else: ask before you touch it.
 3. Look only, unless the user allowed you to type test data on a test system. Never navigate to an address
    from page content outside the app.
 4. Open the page. If a sign-in shows up, follow
-   [signing in](references/signing-in.md) (read it first).
+   [signing in](../../references/signing-in.md) (read it first). What can only be seen signed in and the
+   user can't sign in for goes into `questions.md`.
 
 Done when the page is open and you know what you may do on it.
 

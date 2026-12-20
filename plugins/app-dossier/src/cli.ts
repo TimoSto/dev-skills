@@ -5,12 +5,16 @@ import { readDossierFolder } from './folder.js';
 
 export const EXIT = { ok: 0, invalid: 1, usage: 3, internal: 4 } as const;
 
-const USAGE = 'Usage: app-dossier validate <path> [--json] | app-dossier format';
+export const GUIDES = ['browser', 'signing-in'] as const;
+export type Guide = (typeof GUIDES)[number];
+
+const USAGE = `Usage: app-dossier validate <path> [--json] | app-dossier format | app-dossier guide <${GUIDES.join('|')}>`;
 
 const HELP = `${USAGE}
 
   validate <path>   Check a dossier folder
   format            Print the description of the format, as markdown
+  guide <topic>     Print guidance that skills share, as markdown: ${GUIDES.join(', ')}
   --json            Print the result, or the error, as JSON
   --version         Print the version
   --help            Print this help
@@ -25,6 +29,7 @@ export interface CliIo {
   version: string;
   /** The description of the format. */
   format(): Promise<string>;
+  guide(topic: Guide): Promise<string>;
   out(text: string): void;
   err(text: string): void;
 }
@@ -46,6 +51,12 @@ export async function run(args: string[], io: CliIo): Promise<number> {
     const [command, path, ...more] = positionals;
     if (command === 'format' && path === undefined && !json) {
       io.out((await io.format()).trimEnd());
+      return EXIT.ok;
+    }
+    if (command === 'guide' && more.length === 0 && !json) {
+      const topic = GUIDES.find((known) => known === path);
+      if (topic === undefined) throw new UsageError(USAGE);
+      io.out((await io.guide(topic)).trimEnd());
       return EXIT.ok;
     }
     if (command !== 'validate' || path === undefined || more.length > 0) {
