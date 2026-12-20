@@ -49,8 +49,9 @@ dossier after the page changed, and divide a platform into its apps.
 - It needs `playwright` in your project or installed globally (`npm i -g playwright`), and its Chromium
   (`npx playwright install chromium`). It can also attach to a `playwright run-server` on another machine, with
   the same major and minor version.
-- Looking runs without a permission prompt, clicking and typing ask. A command that is allowed is allowed with
-  its options: `--filename` can write a file anywhere.
+- Looking runs without a permission prompt. Clicking and typing ask in Claude Code's default permission mode; in
+  auto mode its automated check decides, usually without asking you. A command that is allowed is allowed with its
+  options: `--filename` can write a file anywhere.
 - It keeps the folder's path and the addresses on your machine, in `app-dossier/settings.md` in your state folder
   (`~/.local/state`, on Windows `%LOCALAPPDATA%`).
 - Once it is used, a desktop notification appears each time Claude waits for you, until the session ends. Set

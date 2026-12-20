@@ -53,7 +53,8 @@ Looking, without a prompt:
 Don't pass `--filename`: the default folder is enough. Commands that change the page save a snapshot to a
 file and name it; read it, or run `snapshot`.
 
-These ask for permission, and the rules on [changing nothing](../SKILL.md#ground-rules) apply to them:
+These are not pre-approved. A permission prompt may not appear, and it doesn't replace the user's yes: the rules
+on [changing nothing](../SKILL.md#ground-rules) apply to them.
 `click <ref>`, `hover <ref>`, `fill <ref> "<text>"`, `select <ref> <value>`, `check <ref>`, `press <key>`,
 `resize <width> <height>`, `reload`, `tab-select <index>`, `dialog-accept`, `dialog-dismiss`.
 
