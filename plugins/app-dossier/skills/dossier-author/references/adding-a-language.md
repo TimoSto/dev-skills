@@ -24,6 +24,8 @@ text from the screenshot, never from the tree and never from your own translatio
   system ask for that one action, as in the interview. Otherwise, or if the user says no, leave the cell
   empty and add an entry to `questions.md`: which text, where, and that it needs the
   translation from the page.
+- **A tooltip from a `title` attribute**, which no screenshot shows: [read the title](browser.md#reading-a-title)
+  in this language.
 - **Two places, two texts** for one primary text: one row each, with the page, workflow or
   `shared/<note>` in `where`.
 - **A message with a value in it**: one row, with the value the steps use.

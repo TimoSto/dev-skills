@@ -21,4 +21,19 @@ Only the looking commands: `goto`, `snapshot`, `find`, `screenshot`, `tab-list` 
 The others are not pre-approved. A permission prompt may not appear, and it doesn't replace the user's yes:
 the rules on [changing nothing](../SKILL.md#ground-rules) apply to them.
 
-**Don't use** `eval` either: it reaches past what the user can see.
+**Don't use** `eval` either: it reaches past what the user can see. The only exception is the command below.
+
+## Reading a title
+
+The browser draws the tooltip of a `title` attribute itself, so no screenshot shows it. For a control without
+visible text, read it with exactly this command, changing only the `<ref>`:
+
+```bash
+npx --no-install playwright cli eval 'el => el.closest("[title]")?.getAttribute("title")' <ref> -s=dossier
+```
+
+- It also finds a `title` on an element around the control, whose tooltip shows there too.
+- Run it before you hover: some pages remove the `title` while they show a tooltip of their own.
+- It asks for permission. If the user says no, or there is no `title`, ask what the control is called.
+- Don't change the function to read anything else, such as `aria-label`, `alt`, other attributes or the page's
+  code. Those are not visible, and a wrong name in them is what a later test should find.

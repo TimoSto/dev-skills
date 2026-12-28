@@ -110,7 +110,8 @@ there or what has changed afterwards, with the source.
   "Required: the remaining time is announced every minute (source: spec 'Booking', 3.2)." It wins over
   the general rules.
 - **Source** is one of: visible UI, spec (name it), user, or a shared note. The accessibility tree is
-  none.
+  none. A `title` attribute is visible UI, as the browser shows it on hover: write "visible UI, title". No
+  other attribute is.
 - An outcome nobody saw or confirmed stays out of the steps; put it in `questions.md`.
 - One workflow per goal. An error path that starts differently is its own workflow.
 

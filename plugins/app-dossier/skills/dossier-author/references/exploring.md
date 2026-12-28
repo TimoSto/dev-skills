@@ -42,7 +42,7 @@ move it out.
 | Long list box, select, combobox | whether typing a first letter jumps to an entry |
 | Dialog | its title, where focus should start, how it closes, where focus goes then |
 | Change without a page load | what appears, where, and whether focus moves |
-| Icon without text | what it seems to mean: ask for the name it should have; its test id, if it has one ([locators](../../../references/dossier-format.md#page)). A tooltip is its visible name only if a screenshot shows it |
+| Icon without text | what it seems to mean: ask for the name it should have; its test id, if it has one ([locators](../../../references/dossier-format.md#page)). A tooltip is its visible name if a screenshot shows it or if it comes from a `title` attribute, which no screenshot shows: [read the title](browser.md#reading-a-title), and no other attribute (source: visible UI, title). If it is a sentence, a shortcut or a state ("3 new"), ask for the short name |
 | Back button of the page or app | before you first go back, ask whether people and tests use it instead of the browser's Back; write the answer and what follows from it (where it leads, what the browser's Back does instead) into the page file |
 | Outer layout, shared widget | whether a shared note covers it |
 
