@@ -66,8 +66,11 @@ report. Judging today's page would pull the user away from saying what it should
    - No folder yet: suggest a path and create it once the user agrees.
    - The app is [what people open on its own](../../references/dossier-format.md#what-an-app-is), not the platform
      around it. If only the platform was named, settle the app in Step 3, once you have seen the page.
-   - Which tests it is for, if the user said so. If screen reader and keyboard tests are ruled out, leave
-     out the routes and `Tab route`s below; otherwise write them.
+   - Whether to add **[routes](../../references/dossier-format.md#routes)** for keyboard and screen reader
+     tests. Every test shares the same workflows; routes only add to them. Add them if the user wants
+     such tests, or if `app.md` or the app's workflows already have them; leave them out if the user or `app.md`
+     says no. Otherwise ask once, when you reach the first workflow's steps, and say that they
+     can be added later. Suggest no if the user named only other tests, else yes.
    - Split a full URL into the base URL, which you only use now, and the `path` for the page file.
      Drop query strings and fragments that only carry state. If the path contains a record id, leave
      `path` out and describe how to reach the page.
@@ -138,8 +141,10 @@ Done when all of these hold:
 - you can say for every control what it is for, or the user called it out of scope;
 - every workflow has a start state, an end, numbered steps with their outcome and its source, and pass
   criteria;
-- every step that moves to something has a route (unless routes are
-  [left out](#step-1-find-the-starting-point)), a move the user confirmed or that the structure makes plain, and a `Tab route` where the user said the way by `Tab` matters too;
+- every step and outcome makes sense without a route, to someone who uses a mouse;
+- if [routes are wanted](#step-1-find-the-starting-point): every step that moves to something has one, a move
+  the user confirmed or that the structure makes plain, and a `Tab route` where the user said the way by `Tab`
+  matters too;
 - you know which changes nobody must miss, and where someone continues after each step that ends
   away from where it started;
 - you know which actions a test must never trigger and which data it can use;
@@ -151,14 +156,14 @@ With several pages, finish one before you start the next: play it back, write it
 next one. What holds for the whole app (environment, restrictions, account, parts to ignore) is
 settled after the first, so don't ask it again.
 
-Then play it back briefly: the page's purpose and structure, the workflows with their steps and
-routes, the restrictions and the open questions. Write only after the user agrees.
+Then play it back briefly: the page's purpose and structure, the workflows with their steps (and
+routes, if wanted), the restrictions and the open questions. Write only after the user agrees.
 
 ## Step 5: Write and validate
 
 1. Write by the [dossier format](../../references/dossier-format.md): the page with its `## Structure`,
-   its workflows with their routes,
-   `questions.md`, and `app.md` if it is new or incomplete. Take each name from your screenshot notes
+   its workflows, `questions.md`, and `app.md` if it is new or incomplete. `app.md` says in one line whether
+   the workflows have routes, so nobody is asked again. Take each name from your screenshot notes
    as you write it. A control you know only from the tree is described by what it looks like, and
    its name goes into `questions.md`. Each "known and accepted" entry, scope line and restriction
    records something the user decided; the example in `assets/dossier/` shows the form, not content.
@@ -178,6 +183,7 @@ routes, the restrictions and the open questions. Write only after the user agree
    secrets in the prose, and names that came from the tree. Every name, also in `destructive`, must be
    the visible label or one the user gave.
 
-Report the files you wrote, the open questions and anything you changed on the system. If the skill
-`screenreader-audit` is available, say that it can test the workflows with a screen reader. Leave
+Report the files you wrote, the open questions and anything you changed on the system. Say what the
+workflows can be used for now: Playwright tests and testing by hand (the plugin's README has a prompt and
+a short guide), and, if the skill `screenreader-audit` is available, a test with a screen reader. Leave
 committing and sharing to the user.

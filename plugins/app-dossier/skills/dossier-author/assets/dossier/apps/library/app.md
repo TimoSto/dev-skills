@@ -12,3 +12,5 @@ destructive: [End loan, Pay fees]
 
 Members see and extend their loans here. The test system has a member with three loans, one of them
 overdue. It is reset every night.
+
+The workflows have routes for keyboard and screen reader tests.
