@@ -46,6 +46,9 @@ report. Judging today's page would pull the user away from saying what it should
 - **The accessibility tree is evidence, never a source.** Take names, outcomes and messages from what the screenshot shows, a spec, or the user. A wrong name copied from the
   snapshot would make the later test pass on a bug. Where the tree and the visible page disagree, the
   visible page counts, and you needn't mention it.
+  **One exception:** a `title` attribute counts as visible text, because the browser shows it on hover and only
+  the screenshot misses it. Read it with [the one command for it](references/browser.md#reading-a-title), never from the tree.
+  This covers no other attribute: `aria-label`, `aria-description`, `alt` and the like stay off limits.
 - **Look freely, change nothing.** Opening a menu, tab, dialog or disclosure is looking. Submitting,
   saving, sending, deleting, ordering or uploading is a change: each needs the user's yes for that
   action. On a production system, or one whose kind you don't know, also ask before you type.
