@@ -1,6 +1,6 @@
 # Interview guide
 
-Be relentless about what matters for a test and quick about the rest. `SKILL.md` says when the
+Be relentless about what matters for a test and quick about the rest: skip a topic that doesn't fit the page. `SKILL.md` says when the
 interview is done.
 
 ## How to ask
@@ -33,18 +33,25 @@ ask for that action.
 - **Purpose:** who uses the page, for what, how often? What comes before and after it?
 - **Workflows:** what do people come here to do? Which of these must never break? For each: start
   state, end, the usual path, and the errors worth testing (empty required field, invalid value,
-  nothing found, server error).
+  nothing found, server error). Write down why a workflow must never break.
+- **Rules and limits**, where a workflow has them: which values are just allowed and just refused, how often
+  something can be done, how a date or an amount is worked out? A test can only check "the new date" if it
+  knows which date is right.
+- **Roles:** who may do this, and what does someone see who may not?
+- **What lasts:** what is still there after a reload or the next sign-in? Where else does the change show:
+  another page, an email?
 - **Other apps:** does a workflow go on into another app and back? Is it worth testing as one, or does each app
   test its part? What must a test not trigger over there?
 - **What matters:** which changes must nobody miss: an error, a total that changes, a message that fades?
   What is an icon or a repeated button called, so it can be told apart?
-- **Getting around:** how a person finds each place a workflow needs. Screen reader users rarely tab
-  through a page: they jump by heading, landmark or table, find a text, or pick from a list of links
+- **Getting around:** how a person reaches each place a workflow needs: a link, a menu, a direct address. The
+  way back, if the page or app has a back button of its own. Shortcuts the page offers.
+- **Routes**, only if [they are wanted](../SKILL.md#step-1-find-the-starting-point): screen reader users rarely
+  tab through a page: they jump by heading, landmark or table, find a text, or pick from a list of links
   or headings. Propose the move from the structure you saw ("the table is under the heading 'Current
   loans': people would jump there, then go down the 'Title' column?") and let the user confirm; most
   users are sighted and won't know the moves. Ask whether a person new to screen readers would `Tab`
-  there instead, and whether that matters. Shortcuts the page offers. The way back, if the page or app
-  has a back button of its own.
+  there instead, and whether that matters.
 - **Where to continue:** after every step that ends away from where it started: a row is removed, a
   part of the page closes, a dialog closes, the page updates, a form is rejected. Where does the person
   go on, and which known place (a heading, a region) would they jump back to?
@@ -57,4 +64,5 @@ ask for that action.
   a test get to the start state (in the UI, through an API, a script, a person), and how is what it leaves
   behind undone? Can it run twice in a row? Does it disturb others who use the system at the same time?
 - **Known and accepted:** what is odd but stays, so a test doesn't report it each time?
-- **Scope:** what on this page belongs to others or isn't worth testing?
+- **Scope:** what on this page belongs to others or isn't worth testing? Which browsers and screen sizes count,
+  if the page differs between them?

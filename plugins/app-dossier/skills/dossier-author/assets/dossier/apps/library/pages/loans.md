@@ -23,14 +23,13 @@ Members check when a book is due and extend it. Most visits end after reading th
 - A field "Search my loans". The table filters while typing, without a button.
 - The table "Current loans". An overdue loan shows a red clock in its "Due" cell: it means "overdue",
   and nobody must miss it. Locator of the clock: `[data-testid="loan-overdue"]`.
-- In each row a button "Extend". The person can tell which book each "Extend" belongs to, by `Tab` and
-  by table navigation.
+- In each row a button "Extend". The person can tell which book each "Extend" belongs to.
 
 ## Changes
 
 - Filtering: the number of results above the table changes, for example "2 loans".
-- Extending: "Extended until" with the new date appears in the row. Nobody must miss it: it is the only
-  confirmation.
+- Extending: "Extended until" with the new date, two weeks from today, appears in the row. Nobody must miss
+  it: it is the only confirmation. The "Due" cell shows the new date too, and the red clock is gone.
 
 ## Known and accepted
 

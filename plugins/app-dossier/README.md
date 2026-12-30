@@ -62,6 +62,10 @@ dossier after the page changed, and divide a platform into its apps.
 
 ## Write tests from a dossier
 
+Every kind of test uses the same workflows: automated, [by hand](#test-by-hand), with the keyboard or with a
+screen reader. A step may carry a `(route: …)`, a note on how a screen reader user gets there. Other tests ignore it, and
+pass criteria that start with "Keyboard and screen reader:".
+
 A dossier is plain markdown, so Claude Code or Playwright's test agents can read it without a skill. Both
 need a [Playwright Test](https://playwright.dev/docs/intro) project that runs (`npx playwright test --list`),
 with the app's address as `baseURL`. Validate the folder first.
@@ -76,8 +80,10 @@ It needs a browser tool, such as [Playwright MCP](https://github.com/microsoft/p
 project, with your paths in place of the `<…>`:
 
 ```
-Write Playwright tests for the workflows of the app dossier in <folder>/apps/<app>, with the shared notes it
-uses, and run them. <base URL> is a test system. Never trigger an action the dossier lists as destructive
+Run `app-dossier format` first: it explains the files. Then write Playwright tests for the workflows of the app
+dossier in <folder>/apps/<app>, with the shared notes it uses, and run them. Skip workflows with `draft: true`,
+routes and the pass criteria for keyboard and screen reader. Set up and reset the data as each workflow says.
+Where the dossier leaves something open, ask me instead of guessing. <base URL> is a test system. Never trigger an action the dossier lists as destructive
 without asking me. Take the expected results from the dossier, not from what the page does or from its source.
 Where they differ, keep the test failing and report it as a defect.
 ```
@@ -96,8 +102,11 @@ npx playwright init-agents --loop=claude
 Then, in Claude Code:
 
 ```
-Use the playwright-test-planner agent to make a test plan from the workflows of the app dossier in
-<folder>/apps/<app>, with the shared notes it uses. Each workflow step's outcome and each rule of a page file
+Run `app-dossier format` first and pass on to the agents what they need from it. Then use the
+playwright-test-planner agent to make a test plan from the workflows of the app dossier in
+<folder>/apps/<app>, with the shared notes it uses. Skip workflows with `draft: true`, routes and the pass
+criteria for keyboard and screen reader. The plan says how each workflow's data is set up and reset, and lists
+what the dossier leaves open. Each workflow step's outcome and each rule of a page file
 must be in the plan. <base URL> is a test system. Never trigger an action the dossier lists as destructive.
 Then use the playwright-test-generator agent to write the tests.
 ```
@@ -121,6 +130,18 @@ the app **should** do, and the agents start from what it does today:
 - **They need a test project** and an MCP server of their own. You can write a dossier before any test exists.
 
 This describes the agents of Playwright 1.66. They are generated from the installed version, so a newer one may differ.
+
+### Test by hand
+
+A workflow is a test case as it stands:
+
+1. Read `app.md` for what you must not trigger, then the workflow's **Needs** and **Set up**.
+2. Do each step. The sentences after the action are the expected result; the source says who to ask if you
+   doubt it.
+3. Check the pass criteria, then do the **Reset**.
+
+A difference is a defect or an outdated dossier: ask before you change the file. To explore freely, start from a
+page file: its controls, changes and "known and accepted" say what to try and what not to report.
 
 ## Validate a folder
 

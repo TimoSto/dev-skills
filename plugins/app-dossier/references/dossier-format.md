@@ -44,8 +44,8 @@ Describe what a user should get, not the markup. Useful headings for a page with
 controls: structure, controls, what changes and who must not miss it, start state and test data, known
 and accepted. Leave out what a shared note says.
 
-**`## Structure`** is the map of the page: a screen reader user finds the way by it, and a test finds its
-elements. So every page has one. Take it
+**`## Structure`** is the map of the page: a test finds its elements by it, and a screen reader user the
+way. So every page has one. Take it
 from what the screenshot shows (sizes, boxes, bars), a spec or the user, never from the tree:
 
 - the page title;
@@ -75,29 +75,27 @@ and then points at the wrong control. Say where the control is instead. Workflow
 name from the page file and don't repeat the locator.
 
 What a repeated control must make clear, write as an outcome: "the person can tell which book each
-'Extend' belongs to, by `Tab` and by table navigation", not the name it should have, unless a spec or
+'Extend' belongs to", not the name it should have, unless a spec or
 the user demands one.
 
 ## Workflow
 
 Needs a `## Steps` section with a numbered list. Each step is one action and its **outcome**: what is
-there or what has changed afterwards, with the source.
+there or what has changed afterwards, with the source. Every test follows the same steps: automated, by hand,
+with the keyboard or with a screen reader. Don't write a second workflow for one of them, unless its goal
+differs (checking that a skip link works).
 
 ```markdown
 3. Activate "Save" with the name empty. The message "Enter a name" appears under the field, nothing is
    saved, and the person goes on in the field (source: visible UI, user).
-4. Jump to the table "Members" (route: next table) and down its "Name" column to the new member
-   (route: table navigation). Its row shows the role (source: visible UI).
+4. Find the new member in the table "Members" (route: next table, then table navigation down the "Name"
+   column). The row shows the role (source: visible UI).
 ```
 
-- **Say how a person gets there** when a step moves to something: `(route: …)`, the move an
-  experienced screen reader user makes, never keys. Moves: next heading or a heading level, a
-  landmark or region, the table and table navigation (down a column, along a row), a list, find a
-  text, an element list, a skip link, a first letter in a list, reading on, the next or previous
-  control (`Tab`). "Jump to the heading "Current
-  loans" (route: heading level 2)." Where reaching it by `Tab` matters too (a form, a person new to
-  screen readers), add `Tab route: …`. The run maps moves to keys. A dossier that is only for other tests can
-  leave routes out.
+- **Say what the person does, not with which device**: "Find the overdue loan in the table", "Activate
+  'Save'". How a screen reader user gets there is a [route](#routes).
+- **Make the outcome checkable.** Not "the new date appears" but which date: "two weeks from today". Say what is
+  still there after a reload where that matters.
 - **Say where the person continues** after a step that ends away from where it started (a row is gone,
   a dialog closed, the page updated, a form was rejected), and the known place they would jump back to.
   After a rejected form: where focus goes, and how each error is found if it doesn't (an error
@@ -114,6 +112,21 @@ there or what has changed afterwards, with the source.
   other attribute is.
 - An outcome nobody saw or confirmed stays out of the steps; put it in `questions.md`.
 - One workflow per goal. An error path that starts differently is its own workflow.
+- If the workflow must never break, say so and why in a line above the steps.
+
+### Routes
+
+A route is an optional note for keyboard and screen reader tests. Other tests ignore it.
+**Every step and outcome must make sense with its route removed**: nothing a tester needs to know stands only
+there.
+
+- `(route: …)` in a step that moves to something is the move an experienced screen reader user makes, never
+  keys: the run maps moves to keys. Moves: next heading or a heading level, a
+  landmark or region, the table and table navigation (down a column, along a row), a list, find a
+  text, an element list, a skip link, a first letter in a list, reading on, the next or previous
+  control (`Tab`).
+- Where reaching it by `Tab` matters too (a form, a person new to screen readers), add `Tab route: …`.
+- A workflow without routes is complete. They can be added later without changing its steps.
 
 ### Setup and reset
 
@@ -145,7 +158,13 @@ before `## Steps`:
 ### Pass criteria
 
 The `## Pass criteria` section says what must be true for the whole workflow, as what the person can do or learns
-("learns why nothing was sent"), not as what is heard or announced.
+("learns why nothing was sent"), not as what is heard or announced. What only holds for some tests goes into a line of
+its own that starts with their name; other tests skip it:
+
+```markdown
+- The member is saved with the new role, also after a reload.
+- Keyboard and screen reader: the whole task works with the keyboard alone.
+```
 
 ### Workflows across apps
 
